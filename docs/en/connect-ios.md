@@ -6,7 +6,7 @@ Requirements: the app created and configured (see [AGENTS.md](AGENTS.md)), the a
 
 1. **Server.** `PATCH /v1/app {"apple_bundle_id":"<bundle>"}` and `PUT /v1/products/app_store/<productId> {"entitlements":["pro"]}`. Check: `GET /v1/check` does not mark `app_store.bundle_id` or `products` as `missing`.
 2. **Person.** Upload the .p8 in the dashboard (or `PUT /v1/credentials/app_store`) and paste into App Store Connect the URL that `GET /v1/check` gives in `app_store.notifications`. Check: `app_store.credentials` becomes `ok`.
-3. **App.** Add the Swift package `https://github.com/danielhergil/purrchase` from version `0.1.0` (Xcode, File, Add Package Dependencies, or `.package(url: "https://github.com/danielhergil/purrchase", from: "0.1.0")`; product `PurrchaseKit`; see [publishing the iOS SDK](../sdk/publicar-ios.md), Spanish):
+3. **App.** Add the Swift package `https://github.com/danielhergil/purrchase-ios` from version `0.1.0` (Xcode, File, Add Package Dependencies, or `.package(url: "https://github.com/danielhergil/purrchase-ios", from: "0.1.0")`; product `PurrchaseKit`; see [publishing the iOS SDK](../sdk/publicar-ios.md), Spanish):
 
 ```swift
 import PurrchaseKit
@@ -31,6 +31,6 @@ try await Purrchase.shared.restorePurchases()                         // "Restor
 - State (anonymous id, session, purchase queue) is kept in the Keychain and survives reinstalling the app.
 - Errors: `PurrchaseError` with `code` (`.network`, `.receiptAlreadyInUse`…), `hint` (what to do) and `isRetryable`.
 
-Status (14/12/2026): **tested on an iPhone 8 (iOS 16.7) with real sandbox purchases**, first with the core wired by hand (purchase, Apple notifications, renewal and restore) and then with the package and the `Purrchase` facade (purchase through `purchase(_:)`). Version `0.1.0` is published (15/12/2026): a new empty project added it by URL and built for simulator and device.
+Status (14/12/2026): **tested on an iPhone 8 (iOS 16.7) with real sandbox purchases**, first with the core wired by hand (purchase, Apple notifications, renewal and restore) and then with the package and the `Purrchase` facade (purchase through `purchase(_:)`). Version `0.1.0` is published in its own repository, [purrchase-ios](https://github.com/danielhergil/purrchase-ios) (Apache-2.0, 15/12/2026): a new empty project added it by URL and built for simulator and device.
 
 4. **Test** a sandbox purchase on an iPhone. Check: `GET /v1/check` marks `sdk.first_purchase` as `ok` and `GET /v1/customers/:id` returns the access. Purchases made with Xcode's local StoreKit are not signed by Apple and are rejected.

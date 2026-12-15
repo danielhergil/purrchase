@@ -39,7 +39,7 @@ Hoy el producto funciona de punta a punta con compras reales de sandbox, pero un
 - **Terminado cuando:** el repositorio es público y `git clone` más la guía del hito A funciona desde fuera.
 
 ### Hito C: instalar los SDK sin trucos
-- [x] **iOS:** release en GitHub con el XCFramework y su checksum (`scripts/build-xcframework.sh --release`), y comprobarlo desde un proyecto nuevo por URL. Publicada la `0.1.0` el 15/12/2026; un proyecto vacío la añadió por URL y compiló para simulador y para iPhone ([publicar-ios](sdk/publicar-ios.md)).
+- [x] **iOS:** release en GitHub con el XCFramework y su checksum (hoy `scripts/release-ios.sh`), y comprobarlo desde un proyecto nuevo por URL. Publicada la `0.1.0` el 15/12/2026; un proyecto vacío la añadió por URL y compiló para simulador y para iPhone. Desde el mismo día el paquete vive en su propio repositorio, [purrchase-ios](https://github.com/danielhergil/purrchase-ios), con licencia Apache-2.0 en la raíz ([publicar-ios](sdk/publicar-ios.md)).
 - [ ] **Android:** publicar en Maven Central. Empaquetado y ensayo local listos (14/12/2026, ver [publicar-maven.md](sdk/publicar-maven.md)); faltan los pasos de una persona (cuenta, namespace, token, GPG) y publicar con el repositorio ya público. Es gratis, pero requiere cuentas y una clave de firma que crea una persona (Sonatype Central, verificación del grupo `io.github.<usuario>`, clave GPG).
 - [ ] Compra real de Google Play con la fachada nueva de Android (hoy solo un emulador).
 - [ ] CI en GitHub Actions: servidor y SDK en Linux, y SDK de iOS en macOS. Con el repositorio público los minutos de macOS son gratis; en privado cuestan dinero (preguntar antes).
