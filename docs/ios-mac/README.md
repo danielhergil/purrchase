@@ -283,4 +283,4 @@ export SIMCTL_CHILD_SUBS_URL=$SUBS_URL SIMCTL_CHILD_SUBS_PK=$SUBS_PK SIMCTL_CHIL
 xcrun simctl launch --console-pty --terminate-running-process $D $SUBS_BUNDLE_ID   # hasta "done"; Ctrl+C
 ```
 
-Sin comprobar: que SwiftPM descargue el núcleo de una release real (no hay nada publicado).
+Publicada la versión `0.1.0` el 15/12/2026 y comprobada desde un proyecto nuevo por URL (ver [sdk/publicar-ios.md](../sdk/publicar-ios.md)).

@@ -92,7 +92,7 @@ Con la `pk_` y la URL de tu servidor:
 
 La API es la misma en las dos: `configure`, `customerInfo().isActive("pro")`, `purchase`, `restorePurchases`.
 
-Mientras los SDK no estén publicados en un registro, se usan desde este repositorio: iOS construye el núcleo con `scripts/build-xcframework.sh` (en un Mac) y Android con `cd sdk && ./gradlew :purrchase-core:publishToMavenLocal`.
+iOS: añade el paquete Swift por URL, `https://github.com/danielhergil/purrchase`, desde la versión `0.1.0` (Xcode, File, Add Package Dependencies; producto `PurrchaseKit`). Android, mientras no esté en Maven Central: `cd sdk && ./gradlew :purrchase-core:publishToMavenLocal`.
 
 ## 6. La prueba
 

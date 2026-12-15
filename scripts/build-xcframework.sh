@@ -19,7 +19,7 @@ xcodebuild -create-xcframework \
   -framework core/build/bin/iosArm64/releaseFramework/PurrchaseCore.framework \
   -framework core/build/bin/iosSimulatorArm64/releaseFramework/PurrchaseCore.framework \
   -output "$out" >/dev/null
-(cd core/build && ditto -c -k --sequesterRsrc --keepParent PurrchaseCore.xcframework PurrchaseCore.xcframework.zip)
+(cd core/build && ditto -c -k --norsrc --keepParent PurrchaseCore.xcframework PurrchaseCore.xcframework.zip)
 sum=$(swift package compute-checksum "$out.zip")
 echo "zip:      sdk/$out.zip"
 echo "checksum: $sum"
