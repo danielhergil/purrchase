@@ -12,6 +12,8 @@ An open source alternative to RevenueCat: self-host it or use it as a service.
 [![Status: pre-release](https://img.shields.io/badge/status-pre--release-b45309)](docs/hoja-de-ruta.md)
 [![Node 22](https://img.shields.io/badge/node-22%2B-339933)](docs/en/getting-started.md)
 [![Kotlin Multiplatform](https://img.shields.io/badge/SDK-Kotlin%20Multiplatform%20%2B%20Swift-7f52ff)](docs/sdk/arquitectura.md)
+[![Swift versions](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fdanielhergil%2Fpurrchase%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/danielhergil/purrchase)
+[![Platforms](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fdanielhergil%2Fpurrchase%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/danielhergil/purrchase)
 
 **English** · [Español](README.es.md)
 
