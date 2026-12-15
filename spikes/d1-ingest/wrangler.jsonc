@@ -1,0 +1,7 @@
+{
+  "name": "spike-d1",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "d1_databases": [{ "binding": "DB", "database_name": "spike-d1", "database_id": "<id-de-tu-base-d1>" }]
+}

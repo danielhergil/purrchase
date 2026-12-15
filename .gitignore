@@ -1,0 +1,26 @@
+.env
+.dev.vars
+node_modules/
+.wrangler/
+*.log
+# test fixtures are generated (throwaway keys); keep only the real Apple root
+**/fixtures/*.key
+**/fixtures/*.pem
+# duplicate of brand/mascota/ficha-original.png
+/Ficha de Mascota_ Gato Naranja.png
+data/
+dashboard/dist/
+sdk/.gradle/
+sdk/build/
+sdk/**/build/
+sdk/.kotlin/
+sdk/local.properties
+sdk/ios/.build/
+
+# iOS sample: generated project and Xcode state
+sdk/ios-sample/*.xcodeproj/
+sdk/ios-sample/build/
+**/xcuserdata/
+.DS_Store
+sdk/core/build/PurrchaseCore.xcframework/
+wrangler.local.jsonc

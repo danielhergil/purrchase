@@ -1,0 +1,24 @@
+{
+  "name": "subs-server",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "pretest": "bash test/gen-fixtures.sh",
+    "test": "node --experimental-strip-types --no-warnings --test \"test/*.test.ts\"",
+    "typecheck": "tsc",
+    "dev": "npm run build:panel && wrangler d1 migrations apply DB --local && wrangler dev",
+    "start": "node --experimental-strip-types --no-warnings src/node.ts",
+    "build:panel": "npm --prefix dashboard ci && npm --prefix dashboard run build",
+    "check": "tsc && npm test && npm --prefix dashboard run typecheck",
+    "demo": "node --experimental-strip-types --no-warnings scripts/demo.ts"
+  },
+  "dependencies": {
+    "hono": "^5.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "typescript": "^5",
+    "wrangler": "^4"
+  }
+}

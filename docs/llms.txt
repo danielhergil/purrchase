@@ -1,0 +1,22 @@
+# Purrchase
+
+> In-app subscription server (an open alternative to RevenueCat). Verifies App Store and Google Play purchases, works out each customer's entitlements and notifies through webhooks. Self-hostable (Node, Docker, Cloudflare Workers). Documentation is in English (docs/en/) and Spanish (docs/, mostly internal notes); the API reference and every server error message are in English.
+
+If you are a coding agent, start with en/AGENTS.md.
+
+## Get started
+- [AGENTS.md](en/AGENTS.md): how to operate the tool, which steps are human, how to know you are done
+- [Getting started](en/getting-started.md): from zero to a first sandbox purchase
+- [Connect an iOS app](en/connect-ios.md)
+- [Connect an Android app](en/connect-android.md)
+- [Migrate from RevenueCat](en/migrating-from-revenuecat.md)
+
+## Reference
+- [OpenAPI](openapi.yaml): every endpoint (English)
+- [API](en/api.md): detail and caveats of each endpoint
+- [Webhooks](en/webhooks.md): outgoing events and payment recovery
+- [Architecture](en/architecture.md), [data model](en/data-model.md), [Apple](en/apple.md), [Google Play](en/google.md)
+- [SDK contract](sdk/contrato.md) and [conformance tests](sdk/conformidad.json) (Spanish / JSON)
+
+## Operation
+- [Security](en/security.md), [limitations](en/limitations.md), [running it](servidor/ejecucion.md) (Spanish)

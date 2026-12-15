@@ -1,0 +1,14 @@
+node_modules
+.wrangler
+data
+test
+spikes
+reports
+research_notes
+brand
+docs
+.env
+.dev.vars
+.git
+**/node_modules
+dashboard/dist

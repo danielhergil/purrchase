@@ -1,0 +1,11 @@
+# docker compose up -d --build   (after: node scripts/init.mjs)
+# TLS belongs in a reverse proxy (Caddy, nginx, Traefik) in front of this; Apple and Google need a public https URL.
+services:
+  purrchase:
+    build: .
+    ports: ["8080:8080"]
+    env_file: .env
+    volumes: ["purrchase-data:/data"]
+    restart: unless-stopped
+volumes:
+  purrchase-data:

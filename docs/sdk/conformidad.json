@@ -1,0 +1,85 @@
+{
+  "descripcion": "Escenarios que cualquier SDK (KMP, web, otro) debe reproducir contra el servidor. Cada paso: do (petición), expect (status y subconjunto del cuerpo), save (guarda valores en variables). Plantillas: {{var}}, {{apple_tx:<originalTransactionId>}} (comprobante firmado de Apple, producto pro_monthly). key: pk | sk | null. El ejecutor de referencia es test/conformance.test.ts.",
+  "escenarios": [
+    {
+      "nombre": "identify: crea el cliente y el token de cuenta es estable",
+      "pasos": [
+        { "do": { "method": "POST", "path": "/v1/identify", "key": "pk", "body": { "app_user_id": "user-1" } }, "expect": { "status": 200, "body": { "created": true, "app_user_id": "user-1", "entitlements": {} } }, "save": { "token": "account_token" } },
+        { "do": { "method": "POST", "path": "/v1/identify", "key": "pk", "body": { "app_user_id": "user-1" } }, "expect": { "status": 200, "body": { "created": false, "account_token": "{{token}}" } } }
+      ]
+    },
+    {
+      "nombre": "identify: rechaza los IDs prohibidos",
+      "pasos": [
+        { "do": { "method": "POST", "path": "/v1/identify", "key": "pk", "body": { "app_user_id": "guest" } }, "expect": { "status": 400 } },
+        { "do": { "method": "POST", "path": "/v1/identify", "key": "pk", "body": { "app_user_id": "a/b" } }, "expect": { "status": 400 } },
+        { "do": { "method": "POST", "path": "/v1/identify", "key": "pk", "body": { "app_user_id": "$other" } }, "expect": { "status": 400 } },
+        { "do": { "method": "POST", "path": "/v1/identify", "key": null, "body": { "app_user_id": "user-1" } }, "expect": { "status": 401 } }
+      ]
+    },
+    {
+      "nombre": "compra anónima y logIn: la compra pasa a la cuenta",
+      "pasos": [
+        { "do": { "method": "POST", "path": "/v1/purchases", "key": "pk", "body": { "store": "app_store", "app_user_id": "$anon_11111111-1111-4111-8111-111111111111", "signed_transaction": "{{apple_tx:7001}}" } }, "expect": { "status": 200, "body": { "result": "linked", "entitlements": { "pro": { "active": true } } } } },
+        { "do": { "method": "POST", "path": "/v1/identify", "key": "pk", "body": { "app_user_id": "user-2", "anonymous_id": "$anon_11111111-1111-4111-8111-111111111111" } }, "expect": { "status": 200, "body": { "entitlements": { "pro": { "active": true } } } } },
+        { "do": { "method": "GET", "path": "/v1/customers/$anon_11111111-1111-4111-8111-111111111111", "key": "pk" }, "expect": { "status": 200, "body": { "entitlements": {} } } }
+      ]
+    },
+    {
+      "nombre": "comprar es idempotente",
+      "pasos": [
+        { "do": { "method": "POST", "path": "/v1/purchases", "key": "pk", "body": { "store": "app_store", "app_user_id": "user-3", "signed_transaction": "{{apple_tx:7002}}" } }, "expect": { "status": 200, "body": { "result": "linked" } } },
+        { "do": { "method": "POST", "path": "/v1/purchases", "key": "pk", "body": { "store": "app_store", "app_user_id": "user-3", "signed_transaction": "{{apple_tx:7002}}" } }, "expect": { "status": 200, "body": { "result": "already_linked", "entitlements": { "pro": { "active": true } } } } }
+      ]
+    },
+    {
+      "nombre": "política transfer (por defecto): restaurar en otra cuenta se lleva la compra",
+      "pasos": [
+        { "do": { "method": "POST", "path": "/v1/purchases", "key": "pk", "body": { "store": "app_store", "app_user_id": "user-a", "signed_transaction": "{{apple_tx:7003}}" } }, "expect": { "status": 200 } },
+        { "do": { "method": "POST", "path": "/v1/purchases", "key": "pk", "body": { "store": "app_store", "app_user_id": "user-b", "signed_transaction": "{{apple_tx:7003}}" } }, "expect": { "status": 200, "body": { "entitlements": { "pro": { "active": true } } } } },
+        { "do": { "method": "GET", "path": "/v1/customers/user-a", "key": "pk" }, "expect": { "status": 200, "body": { "entitlements": {} } } }
+      ]
+    },
+    {
+      "nombre": "sincronización automática (background): no le quita la compra a un cliente real; restaurar sí",
+      "pasos": [
+        { "do": { "method": "POST", "path": "/v1/purchases", "key": "pk", "body": { "store": "app_store", "app_user_id": "user-a", "signed_transaction": "{{apple_tx:7010}}" } }, "expect": { "status": 200 } },
+        { "do": { "method": "POST", "path": "/v1/purchases", "key": "pk", "body": { "store": "app_store", "app_user_id": "user-b", "signed_transaction": "{{apple_tx:7010}}", "background": true } }, "expect": { "status": 409, "body": { "error": "already_linked" } } },
+        { "do": { "method": "GET", "path": "/v1/customers/user-a", "key": "pk" }, "expect": { "status": 200, "body": { "entitlements": { "pro": { "active": true } } } } },
+        { "do": { "method": "POST", "path": "/v1/purchases", "key": "pk", "body": { "store": "app_store", "app_user_id": "user-b", "signed_transaction": "{{apple_tx:7010}}" } }, "expect": { "status": 200, "body": { "entitlements": { "pro": { "active": true } } } } }
+      ]
+    },
+    {
+      "nombre": "política keep: otra cuenta real no se lleva la compra",
+      "pasos": [
+        { "do": { "method": "PATCH", "path": "/v1/app", "key": "sk", "body": { "transfer_policy": "keep" } }, "expect": { "status": 200 } },
+        { "do": { "method": "POST", "path": "/v1/purchases", "key": "pk", "body": { "store": "app_store", "app_user_id": "user-a", "signed_transaction": "{{apple_tx:7004}}" } }, "expect": { "status": 200 } },
+        { "do": { "method": "POST", "path": "/v1/purchases", "key": "pk", "body": { "store": "app_store", "app_user_id": "user-b", "signed_transaction": "{{apple_tx:7004}}" } }, "expect": { "status": 409, "body": { "error": "already_linked" } } },
+        { "do": { "method": "GET", "path": "/v1/customers/user-a", "key": "pk" }, "expect": { "status": 200, "body": { "entitlements": { "pro": { "active": true } } } } }
+      ]
+    },
+    {
+      "nombre": "comprobante inválido: 400 y no se concede nada",
+      "pasos": [
+        { "do": { "method": "POST", "path": "/v1/purchases", "key": "pk", "body": { "store": "app_store", "app_user_id": "user-c", "signed_transaction": "no.es.un.jws" } }, "expect": { "status": 400 } },
+        { "do": { "method": "GET", "path": "/v1/customers/user-c", "key": "pk" }, "expect": { "status": 200, "body": { "entitlements": {} } } }
+      ]
+    },
+    {
+      "nombre": "atributos: la app escribe con pk_, solo sk_ lee",
+      "pasos": [
+        { "do": { "method": "PUT", "path": "/v1/customers/user-d/attributes", "key": "pk", "body": { "attributes": { "$email": "a@b.c", "plan": "x" } } }, "expect": { "status": 200 } },
+        { "do": { "method": "PUT", "path": "/v1/customers/user-d/attributes", "key": "pk", "body": { "attributes": { "$desconocida": "x" } } }, "expect": { "status": 400 } },
+        { "do": { "method": "GET", "path": "/v1/customers/user-d/attributes", "key": "pk" }, "expect": { "status": 403 } },
+        { "do": { "method": "GET", "path": "/v1/customers/user-d/attributes", "key": "sk" }, "expect": { "status": 200 } }
+      ]
+    },
+    {
+      "nombre": "la clave pública no gestiona la app",
+      "pasos": [
+        { "do": { "method": "GET", "path": "/v1/app", "key": "pk" }, "expect": { "status": 403 } },
+        { "do": { "method": "PATCH", "path": "/v1/app", "key": "pk", "body": { "transfer_policy": "keep" } }, "expect": { "status": 403 } }
+      ]
+    }
+  ]
+}

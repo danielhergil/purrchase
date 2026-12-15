@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@import "@fontsource/nunito/600.css";
+@import "@fontsource/nunito/700.css";
+@import "@fontsource/nunito/800.css";
+@import "@fontsource/nunito/900.css";
+
+/* Sampled from docs/codex/designs (PIL), not eyeballed. */
+@theme {
+  --color-ink: #17182b;
+  --color-muted: #5d6075;
+  --color-bg: #fcf8f7;
+  --color-side: #fdf6f4;
+  --color-line: #f0e6e2;
+  --color-peach: #fdebdf;
+  --color-peach-2: #fbd9c3;
+  --color-orange: #f07020;
+  --color-orange-dark: #e2621a; /* buttons: white bold text ≥ 3:1 */
+  --color-orange-text: #c2500f;
+  --color-ok: #2e9e46;
+  --color-ok-bg: #e7f6ea;
+  --color-pink: #f9849a;
+  --color-bad: #d63a4a;
+  --color-bad-bg: #fdecef;
+  --color-warn: #b7700a;
+  --color-warn-bg: #fff3dc;
+  --color-info-bg: #eef0fb;
+  --color-indigo: #4f5bd5;
+  --font-sans: Nunito, system-ui, sans-serif;
+  --font-display: Nunito, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --shadow-card: 0 1px 2px rgb(23 24 43 / 0.04), 0 8px 24px rgb(240 112 32 / 0.06);
+  /* Roles that used to be hard-coded hex in the components. */
+  --color-surface: #ffffff;       /* cards, inputs, popovers */
+  --color-soft: #f1f1f4;          /* neutral chips */
+  --color-inset: #f6f3f5;         /* table heads, search bar, code blocks */
+  --color-track: #dcd6d9;         /* switch off */
+  --color-tint: #fff3ea;          /* selected / highlighted */
+  --color-tint-2: #ffe9d9;
+  --color-violet-soft: #efe9fd;
+  --color-violet-ink: #6d3fd0;
+  --color-rose-soft: #fde4ea;
+  --color-rose-ink: #c2185b;
+  --color-amber-ink: #e08a00;
+  --color-code: #a0306a;
+  --color-scrim: #17182b;         /* modal veil */
+}
+
+/* Native controls follow the chosen theme, not the OS (the <meta> would otherwise darken them in Claro on a dark OS). */
+:root { color-scheme: light; }
+
+/* Dark theme: same roles, new values (outside @theme so it overrides the generated variables). Contrast checked with WCAG ratios, charts with dataviz validate_palette.js --mode dark. */
+:root.dark {
+  color-scheme: dark;
+  --color-ink: #f2eeee;
+  --color-muted: #a6a4b8;
+  --color-bg: #15141d;
+  --color-side: #191822;
+  --color-line: #2c2a3a;
+  --color-peach: #3a2519;
+  --color-peach-2: #55341f;
+  --color-orange: #f07020;
+  --color-orange-text: #ff9a5c;
+  --color-ok: #4cc26a;
+  --color-ok-bg: #16301d;
+  --color-pink: #f9849a;
+  --color-bad: #ff7684;
+  --color-bad-bg: #3a1a20;
+  --color-warn: #f2b24a;
+  --color-warn-bg: #34280f;
+  --color-info-bg: #232748;
+  --color-indigo: #9aa4f5;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.25);
+  --color-surface: #1e1d29;
+  --color-soft: #2a2938;
+  --color-inset: #232230;
+  --color-track: #3d3b50;
+  --color-tint: #3a2418;
+  --color-tint-2: #44291a;
+  --color-violet-soft: #2c2447;
+  --color-violet-ink: #b9a0ff;
+  --color-rose-soft: #3a1f2b;
+  --color-rose-ink: #ff80a8;
+  --color-amber-ink: #f2b24a;
+  --color-code: #f08ab5;
+  --color-scrim: #000000;
+}
+/* The cloud is a light image; dim it instead of keeping a bright blob in the dark. */
+.dark .cloud { filter: brightness(0.3) saturate(0.7); }
+/* Cats: dark outline + light sticker halo already works on dark; the halo just needs a little help on the darkest fur. */
+.dark .cat { filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.55)); }
+
+body { @apply bg-bg text-ink font-sans antialiased; }

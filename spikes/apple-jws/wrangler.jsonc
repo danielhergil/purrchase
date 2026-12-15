@@ -1,0 +1,9 @@
+{
+  // Neutral name on purpose: no public "Purrchase" until the trademark check.
+  "name": "spike-jws",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "rules": [{ "type": "Text", "globs": ["**/*.pem", "**/*.key"], "fallthrough": true }]
+}

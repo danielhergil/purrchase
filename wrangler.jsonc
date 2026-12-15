@@ -1,0 +1,17 @@
+{
+  // Neutral name until the trademark check clears.
+  "name": "subs-api-dev",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Hourly reconciliation with Apple's notification history. Only runs once deployed.
+  "triggers": { "crons": ["17 * * * *"] },
+  "rules": [{ "type": "Data", "globs": ["**/*.cer"] }],
+  // Panel (dashboard/dist/panel → /panel/). Matching files are served free without running the Worker;
+  // everything else (the API) falls through to the Worker. Security headers: dashboard/dist/_headers.
+  "assets": { "directory": "dashboard/dist" },
+  // Free plan: ~10 ms of CPU per invocation, so the hourly reconcile checks only a few items per app. Raise it on Workers Paid.
+  "vars": { "RECONCILE_BUDGET": "5" },
+  // Public copy: the real database_id lives in wrangler.local.jsonc (gitignored; deploy with `wrangler deploy -c wrangler.local.jsonc`).
+  "d1_databases": [{ "binding": "DB", "database_name": "subs-dev", "database_id": "<ID-DE-TU-BASE-D1>" }]
+}

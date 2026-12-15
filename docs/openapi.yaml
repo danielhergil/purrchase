@@ -1,0 +1,117 @@
+openapi: 3.1.0
+info:
+  title: Purrchase API
+  version: "1"
+  description: |
+    Servidor de suscripciones (alternativa abierta a RevenueCat). Referencia completa y matices en docs/api.md.
+    Todo error responde {error, hint}: `error` es estable, `hint` dice qué hacer. Estado de la integración: GET /v1/check.
+servers:
+  - url: https://<tu-servidor>
+components:
+  securitySchemes:
+    pk: { type: http, scheme: bearer, description: "Clave pública pk_… (va en la app). Solo identify, purchases, leer cliente y escribir atributos." }
+    sk: { type: http, scheme: bearer, description: "Clave secreta sk_… (solo servidores). Gestiona la app." }
+    admin: { type: http, scheme: bearer, description: "ADMIN_TOKEN del operador (solo /v1/admin/*)." }
+  schemas:
+    Error: { type: object, required: [error], properties: { error: { type: string }, hint: { type: string } } }
+    Customer:
+      type: object
+      properties:
+        app_user_id: { type: string }
+        entitlements: { type: object, description: "nombre → {active, expires_at (null=vitalicio), product_id, store, renewal_margin}" }
+        subscriptions: { type: object, description: "originalTransactionId → {product_id, store, status, active, expires_at, grace_expires_at, auto_renew, environment, price, billing_issue}" }
+  responses:
+    Err: { description: Error, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+paths:
+  /v1/admin/apps:
+    post: { tags: [operador], summary: Crear app (devuelve pk_ y sk_ una sola vez), security: [{ admin: [] }], requestBody: { content: { application/json: { schema: { type: object, required: [name], properties: { name: { type: string }, apple_bundle_id: { type: string } } } } } }, responses: { "201": { description: "{app, keys:{public, secret}}" } } }
+    get: { tags: [operador], summary: Listar apps, security: [{ admin: [] }], responses: { "200": { description: ok } } }
+  /v1/check:
+    get: { tags: [integración], summary: "¿Está la app bien conectada? {ok, checks:[{id,status,fix}]}", security: [{ sk: [] }], responses: { "200": { description: ok } } }
+  /v1/app:
+    get: { tags: [configuración], summary: App, productos, credenciales (solo etiquetas) y estado de reconciliación, security: [{ sk: [] }], responses: { "200": { description: ok } } }
+    patch:
+      tags: [configuración]
+      summary: Cambiar la app
+      security: [{ sk: [] }]
+      requestBody: { content: { application/json: { schema: { type: object, properties: { name: { type: string }, apple_bundle_id: { type: [string, "null"] }, google_package_name: { type: [string, "null"] }, renewal_margin_hours: { type: integer, minimum: 0, maximum: 72 }, transfer_policy: { enum: [transfer, keep] } } } } } }
+      responses: { "200": { description: ok } }
+  /v1/credentials/app_store:
+    put: { tags: [configuración], summary: "Subir la clave .p8 de la App Store Server API (la sube una persona)", security: [{ sk: [] }], requestBody: { content: { application/json: { schema: { type: object, required: [key_id, issuer_id, private_key], properties: { key_id: { type: string }, issuer_id: { type: string }, private_key: { type: string, description: "PEM del .p8" } } } } } }, responses: { "200": { description: ok } } }
+  /v1/credentials/google_play:
+    put: { tags: [configuración], summary: "Subir el JSON de la cuenta de servicio de Google (devuelve google_push_path)", security: [{ sk: [] }], responses: { "200": { description: ok } } }
+  /v1/products/{store}/{productId}:
+    put:
+      tags: [configuración]
+      summary: "Producto → accesos ([] borra el producto)"
+      security: [{ sk: [] }]
+      parameters: [{ name: store, in: path, required: true, schema: { enum: [app_store, google_play] } }, { name: productId, in: path, required: true, schema: { type: string } }]
+      requestBody: { content: { application/json: { schema: { type: object, required: [entitlements], properties: { entitlements: { type: array, items: { type: string } } } } } } }
+      responses: { "200": { description: ok } }
+  /v1/keys:
+    post: { tags: [configuración], summary: Crear clave, security: [{ sk: [] }], requestBody: { content: { application/json: { schema: { type: object, required: [kind], properties: { kind: { enum: [pk, sk] } } } } } }, responses: { "201": { description: "{key}" } } }
+    delete: { tags: [configuración], summary: Borrar clave (no la que se usa en la petición), security: [{ sk: [] }], requestBody: { content: { application/json: { schema: { type: object, required: [key], properties: { key: { type: string } } } } } }, responses: { "200": { description: ok } } }
+  /v1/identify:
+    post:
+      tags: [sdk]
+      summary: "logIn: devuelve account_token (appAccountToken / obfuscatedAccountId) y fusiona el cliente anónimo"
+      security: [{ pk: [] }, { sk: [] }]
+      requestBody: { content: { application/json: { schema: { type: object, required: [app_user_id], properties: { app_user_id: { type: string }, anonymous_id: { type: string, description: "$anon_<uuid>" } } } } } }
+      responses: { "200": { description: "{created, account_token, ...Customer}" } }
+  /v1/purchases:
+    post:
+      tags: [sdk]
+      summary: "Registrar una compra o restauración. La prueba la da la tienda."
+      security: [{ pk: [] }, { sk: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - { type: object, required: [store, app_user_id, signed_transaction], properties: { store: { const: app_store }, app_user_id: { type: string }, signed_transaction: { type: string, description: "jwsRepresentation de StoreKit 2" } } }
+                - { type: object, required: [store, app_user_id, purchase_token, kind], properties: { store: { const: google_play }, app_user_id: { type: string }, purchase_token: { type: string }, kind: { enum: [subscription, product] }, product_id: { type: string } } }
+      responses: { "200": { description: "{result: linked|already_linked, ...Customer}" }, "409": { description: "already_linked (transfer_policy keep)" }, "503": { description: "la tienda no responde: reintentar" } }
+  /v1/customers/{id}:
+    get: { tags: [sdk], summary: "Accesos del cliente (ETag / If-None-Match → 304)", security: [{ pk: [] }, { sk: [] }], parameters: [{ name: id, in: path, required: true, schema: { type: string } }], responses: { "200": { description: ok, content: { application/json: { schema: { $ref: "#/components/schemas/Customer" } } } } } }
+  /v1/customers/{id}/attributes:
+    put: { tags: [sdk], summary: "Escribir atributos ({attributes:{clave:valor|null}}); la app no puede leerlos", security: [{ pk: [] }, { sk: [] }], parameters: [{ name: id, in: path, required: true, schema: { type: string } }], responses: { "200": { description: ok } } }
+    get: { tags: [datos], summary: Leer atributos, security: [{ sk: [] }], parameters: [{ name: id, in: path, required: true, schema: { type: string } }], responses: { "200": { description: ok } } }
+  /v1/customers/{id}/history:
+    get: { tags: [datos], summary: Ciclo de vida del cliente, security: [{ sk: [] }], parameters: [{ name: id, in: path, required: true, schema: { type: string } }], responses: { "200": { description: ok } } }
+  /v1/subscriptions/{store}/{id}/owner:
+    put: { tags: [datos], summary: "Mover una compra a otro cliente o desenlazarla ({app_user_id: uid|null})", security: [{ sk: [] }], parameters: [{ name: store, in: path, required: true, schema: { type: string } }, { name: id, in: path, required: true, schema: { type: string } }], responses: { "200": { description: ok } } }
+  /v1/import:
+    post: { tags: [migración], summary: "Importar compras existentes por ID de transacción o purchase token (1–20 por llamada)", security: [{ sk: [] }], responses: { "200": { description: "{results:[{store,id,result}]}" } } }
+  /v1/reconcile:
+    post: { tags: [operación], summary: "Reconciliar ahora con las tiendas", security: [{ sk: [] }], responses: { "200": { description: ok } } }
+  /v1/webhook:
+    put: { tags: [webhooks], summary: "Configurar la URL de webhooks salientes ({url})", security: [{ sk: [] }], responses: { "200": { description: ok } } }
+    delete: { tags: [webhooks], summary: Quitar el webhook, security: [{ sk: [] }], responses: { "200": { description: ok } } }
+  /v1/webhook/test:
+    post: { tags: [webhooks], summary: Enviar un evento de prueba, security: [{ sk: [] }], responses: { "200": { description: ok } } }
+  /v1/webhook/events:
+    get: { tags: [webhooks], summary: Entregas y su estado, security: [{ sk: [] }], responses: { "200": { description: ok } } }
+  /v1/webhook/events/{id}/redeliver:
+    post: { tags: [webhooks], summary: Reenviar una entrega, security: [{ sk: [] }], parameters: [{ name: id, in: path, required: true, schema: { type: string } }], responses: { "200": { description: ok } } }
+  /v1/subscriptions:
+    get: { tags: [datos], summary: "Suscripciones paginadas (?app_user_id=&limit=&cursor=)", security: [{ sk: [] }], responses: { "200": { description: ok } } }
+  /v1/events:
+    get: { tags: [datos], summary: "Avisos de las tiendas (?limit=&cursor=&days=)", security: [{ sk: [] }], responses: { "200": { description: ok } } }
+  /v1/events/{id}:
+    get: { tags: [datos], summary: Un aviso con su contenido, security: [{ sk: [] }], parameters: [{ name: id, in: path, required: true, schema: { type: string } }], responses: { "200": { description: ok } } }
+  /v1/metrics/overview:
+    get: { tags: [métricas], summary: "Totales, MRR, en riesgo, cobros fallidos", security: [{ sk: [] }], responses: { "200": { description: ok } } }
+  /v1/metrics/subscriptions:
+    get: { tags: [métricas], summary: "Lista compacta para gráficas", security: [{ sk: [] }], responses: { "200": { description: ok } } }
+  /v1/metrics/activity:
+    get: { tags: [métricas], summary: "Ciclo de vida por día (?days=&environment=)", security: [{ sk: [] }], responses: { "200": { description: ok } } }
+  /v1/metrics/daily:
+    get: { tags: [métricas], summary: "Foto diaria (?days=)", security: [{ sk: [] }], responses: { "200": { description: ok } } }
+  /v1/metrics/billing:
+    get: { tags: [métricas], summary: Recuperación de cobros fallidos, security: [{ sk: [] }], responses: { "200": { description: ok } } }
+  /v1/export/{table}:
+    get: { tags: [datos], summary: "Exportación completa paginada", security: [{ sk: [] }], parameters: [{ name: table, in: path, required: true, schema: { type: string } }], responses: { "200": { description: ok } } }
+  /v1/apple/{appId}/notifications:
+    post: { tags: [tiendas], summary: "Destino de App Store Server Notifications V2 (lo configura una persona en App Store Connect)", parameters: [{ name: appId, in: path, required: true, schema: { type: string } }], responses: { "200": { description: ok } } }
+  /v1/google/{appId}/notifications:
+    post: { tags: [tiendas], summary: "Push de Pub/Sub de Google Play (?token=)", parameters: [{ name: appId, in: path, required: true, schema: { type: string } }], responses: { "200": { description: ok } } }
