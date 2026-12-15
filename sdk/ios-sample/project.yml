@@ -9,7 +9,7 @@ options:
     iOS: "15.0"
 packages:
   Purrchase:
-    path: ../..   # Package.swift at the repository root (needs scripts/build-xcframework.sh first)
+    path: ../ios   # sdk/ios/Package.swift, the development manifest (needs scripts/build-xcframework.sh first)
 targets:
   SubsTest:
     type: application

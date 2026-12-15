@@ -92,7 +92,7 @@ With the `pk_` and your server's URL:
 
 The API is the same on both: `configure`, `customerInfo().isActive("pro")`, `purchase`, `restorePurchases`.
 
-iOS: add the Swift package by URL, `https://github.com/danielhergil/purrchase`, from version `0.1.0` (Xcode, File, Add Package Dependencies; product `PurrchaseKit`). Android, until it is on Maven Central: `cd sdk && ./gradlew :purrchase-core:publishToMavenLocal`.
+iOS: add the Swift package by URL, `https://github.com/danielhergil/purrchase-ios`, from version `0.1.0` (Xcode, File, Add Package Dependencies; product `PurrchaseKit`). Android, until it is on Maven Central: `cd sdk && ./gradlew :purrchase-core:publishToMavenLocal`.
 
 ## 6. The test
 

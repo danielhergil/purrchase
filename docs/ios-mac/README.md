@@ -246,7 +246,7 @@ Lo que hace falta para volver a construir y ejecutar la app de pruebas (todo com
 ```sh
 # requisitos: Xcode, XcodeGen (brew install xcodegen), JDK 17 (brew install openjdk@17), Node 22 (nvm)
 export JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
-scripts/build-xcframework.sh      # núcleo Kotlin en sdk/core/build: el Package.swift de la raíz lo usa
+scripts/build-xcframework.sh      # núcleo Kotlin en sdk/core/build: lo usa sdk/ios/Package.swift
 cd sdk/ios-sample
 export SUBS_URL=https://subs-api-dev.<tu-cuenta>.workers.dev SUBS_PK=$(cat ../../data/cloud-app2-pk.txt) DEVELOPMENT_TEAM=<Team ID> SUBS_BUNDLE_ID=<bundle id>
 xcodegen && open SubsTest.xcodeproj
@@ -283,4 +283,4 @@ export SIMCTL_CHILD_SUBS_URL=$SUBS_URL SIMCTL_CHILD_SUBS_PK=$SUBS_PK SIMCTL_CHIL
 xcrun simctl launch --console-pty --terminate-running-process $D $SUBS_BUNDLE_ID   # hasta "done"; Ctrl+C
 ```
 
-Publicada la versión `0.1.0` el 15/12/2026 y comprobada desde un proyecto nuevo por URL (ver [sdk/publicar-ios.md](../sdk/publicar-ios.md)).
+Publicada la versión `0.1.0` el 15/12/2026 y comprobada desde un proyecto nuevo por URL. Ese mismo día el paquete pasó a su propio repositorio, [purrchase-ios](https://github.com/danielhergil/purrchase-ios): la raíz de este ya no es un paquete Swift, el manifiesto de desarrollo es `sdk/ios/Package.swift` y la app de pruebas lo usa por ruta (`path: ../ios`). Ver [sdk/publicar-ios.md](../sdk/publicar-ios.md).
