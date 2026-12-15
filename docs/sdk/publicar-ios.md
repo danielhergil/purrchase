@@ -43,8 +43,17 @@ No se puede volver a subir un zip distinto para la misma versión: el checksum p
 - **purrchase-ios `0.1.0`** (15/12/2026, checksum `20673802…`, desde `a61e59b`). Comprobada: un proyecto vacío la añadió por URL; SwiftPM resolvió la etiqueta, descargó el núcleo de la release (sin entradas `__MACOSX`) y compiló para simulador y para iPhone, con el manifiesto de privacidad. Descarga 160 KB en lugar del monorepo.
 - *Antigua:* `0.1.0` de este repositorio (`Package.swift` en la raíz, misma fachada). Su etiqueta y su release se quedan para no romper a nadie que la use, pero no habrá más versiones aquí: la raíz ya no es un paquete Swift.
 
+## Swift Package Index
+
+El paquete está en el índice: <https://swiftpackageindex.com/danielhergil/purrchase-ios> (alta el 15/12/2026). No aloja nada: es el buscador de paquetes Swift; compila cada versión y publica con qué es compatible. Resultado de la `0.1.0`: Swift 6.1, 6.2, 6.3 y 6.4; plataforma iOS (lo esperado: el SDK es solo para iOS). Licencia mostrada: Apache 2.0. Las etiquetas de compatibilidad del `README.md` (y del README del espejo) salen de su API y se actualizan solas.
+
+- **Versiones nuevas:** no hay que hacer nada; el índice detecta las etiquetas semver nuevas de `purrchase-ios` y las compila.
+- **Altas y retiradas:** con los formularios de incidencias de [SwiftPackageIndex/PackageList](https://github.com/SwiftPackageIndex/PackageList/issues/new/choose), desde el navegador y con la cuenta personal del autor (`danielhergil`). Por API (`gh issue create`) no sirve: la incidencia sale sin la etiqueta "Add Package" o "Remove Package" y su automatización la ignora. Su bot valida la petición y abre un PR, y un mantenedor lo aprueba (el 15/12/2026 tardaron entre minutos y unas 6 horas).
+- **Cuidado en las retiradas:** su bot toma como paquete cualquier URL de GitHub del formulario, también la de las notas. Una retirada con "Moved to https://github.com/…/purrchase-ios" en las notas intentó retirar el paquete nuevo y falló. En las notas, nada de URLs; y hay que marcar la casilla de autor.
+- **Historia:** el 15/12/2026 se dio de alta primero el monorepo (`danielhergil/purrchase`, PR #16763 de su lista), que mostraba la licencia AGPL-3.0 del servidor; al separar el paquete se retiró (#16775) y se dio de alta `purrchase-ios`. Como el PR de alta se creó antes de fusionar la retirada, su validación volvía a probar el monorepo (ya sin `Package.swift`) y fallaba; un mantenedor lo regeneró (#16782). Si hay que hacer las dos cosas, mejor retirar primero y dar de alta después.
+
 ## Pendiente
 
 - Revisión de la marca antes de publicar con el nombre (hoja de ruta, fase 0).
 - Avisar a la app de los cambios de `CustomerInfo` (como `customerInfoStream` de RevenueCat) y de los fallos de la sincronización automática (hoy se reintenta en silencio).
-- Publicar desde la CI de macOS (con el repositorio público los minutos son gratis) en lugar de desde un Mac a mano.
+- Publicar desde la CI de macOS (con el repositorio público los minutos son gratis) en lugar de desde un Mac a mano. Mientras tanto, cada versión nueva necesita un Mac con Xcode y JDK 17.
