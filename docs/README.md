@@ -1,91 +1,51 @@
-# Documentación
+# Documentation
 
-Alternativa open source a RevenueCat: un servidor que recibe las compras de App Store y Google Play, calcula qué acceso tiene cada cliente y se lo dice a la app (y, si quieres, a tu servidor). Se puede autoalojar, y además lo ofreceremos como servicio de pago en Cloudflare.
+*English · [Español](README.es.md)*
 
-**Purrchase** es el nombre elegido (14/12/2026). Antes se llamaba "open-cats", descartado porque choca con OpenCATS, un proyecto conocido de código abierto. Hasta que un abogado revise la marca no se publica nada con el nombre. En el panel el nombre sale de una sola constante (`BRAND` en `dashboard/src/nav.ts`).
+Purrchase is an open-source alternative to RevenueCat: a server that receives purchases from the App Store and Google Play, works out which access each customer has and tells your app (and, if you want, your server). You self-host it (Node, Docker or Cloudflare Workers). Name: **Purrchase** (formerly "open-cats", dropped because it clashed with OpenCATS). Licenses: server and dashboard AGPL-3.0 (`LICENSE`), SDKs Apache-2.0 (`sdk/LICENSE`). Status and plans: [roadmap](roadmap.md).
 
-**English:** [getting started](en/getting-started.md), [iOS](en/connect-ios.md), [Android](en/connect-android.md) and [agent guide](en/AGENTS.md), [architecture](en/architecture.md), [API](en/api.md), [data model](en/data-model.md), [Apple](en/apple.md), [Google Play](en/google.md), [webhooks](en/webhooks.md), [security](en/security.md), [migrating from RevenueCat](en/migrating-from-revenuecat.md) and [limitations](en/limitations.md). The rest is in Spanish for now.
+## Start here
+- [Getting started](en/getting-started.md): from zero to your first sandbox purchase.
+- [Connect an iOS app](en/connect-ios.md) · [Connect an Android app](en/connect-android.md)
+- [Migrate from RevenueCat](en/migrating-from-revenuecat.md)
+- **Coding agents:** [AGENTS.md](en/AGENTS.md) (how to operate the tool, which steps are human, how to know you are done), [llms.txt](llms.txt), [openapi.yaml](openapi.yaml).
 
-**Para empezar a autoalojar:** [empezar.md](empezar.md).
+## Reference
+- [Architecture](en/architecture.md) · [API](en/api.md) · [Data model](en/data-model.md)
+- [Apple](en/apple.md) · [Google Play](en/google.md) · [Webhooks](en/webhooks.md)
+- [Security](en/security.md) · [Known limitations](en/limitations.md)
+- [Roadmap](roadmap.md)
 
-**Licencias:** servidor y panel AGPL-3.0 (`LICENSE`), SDKs Apache-2.0 (`sdk/LICENSE`).
+## Internal notes (Spanish)
+These are the working notes of the project; they have not been translated yet.
+- Server: [state and access](servidor/estado-y-acceso.md) · [events and metrics](servidor/eventos-y-metricas.md) · [running it](servidor/ejecucion.md)
+- Dashboard: [architecture](panel/arquitectura.md) · [screens](panel/pantallas.md) · [brand and design](marca-y-diseno.md)
+- SDK: [architecture](sdk/arquitectura.md) · [contract](sdk/contrato.md) · [publishing iOS](sdk/publicar-ios.md) · [publishing to Maven Central](sdk/publicar-maven.md) · [RevenueCat research](sdk/investigacion-revenuecat.md)
+- iOS on a Mac: [full guide](ios-mac/README.md)
+- Product: [decisions](decisiones.md) · [phase 0 spikes](fase-0-spikes.md) · [development](desarrollo.md) · [testing](pruebas.md)
 
-## Estado a 14 de diciembre de 2026
-
-| Área | Estado |
-|---|---|
-| Investigación (mercado, infraestructura, marca) | Hecha: tres informes en `reports/` |
-| Fase 0: pruebas técnicas | Aprobada: verificación de Apple en Workers y escritura idempotente en D1 |
-| Servidor | Apple y Google Play (suscripciones y pagos únicos), revisión periódica de las dos tiendas, importación, API de clientes y de administración, credenciales cifradas, webhooks firmados, cobros fallidos, margen de renovación. Node, Docker y Workers (desplegado en el plan gratuito) |
-| Panel | 8 pantallas según las maquetas, gráficas interactivas, varias apps y vista "Todas las apps" |
-| SDK | Núcleo Kotlin Multiplatform con puentes Android (compras reales) e iOS (compras de sandbox en un iPhone: compra, renovación, restauración). Sin empaquetar para terceros |
-| Pruebas | 115 automáticas, todas pasan; importación real de Apple comprobada contra RevenueCat |
-| Sin hacer | Aviso real de Apple en producción (en sandbox ya llegan), prueba real con Google, Stripe, SDKs empaquetados (Swift, Android, Flutter, React Native), cuentas de usuario, CLA y marca |
-
-## Índice
-
-### Para agentes de código
-- [AGENTS.md](AGENTS.md): cómo operar la herramienta entera, qué pasos son humanos y cómo comprobar que has terminado
-- [llms.txt](llms.txt), [openapi.yaml](openapi.yaml)
-- Recetas: [conectar iOS](recetas/conectar-ios.md), [conectar Android](recetas/conectar-android.md)
-- [iOS en el Mac: guía completa](ios-mac/README.md): pasos humanos y de agente para la primera compra real de sandbox
-- SDK: [arquitectura](sdk/arquitectura.md), [contrato](sdk/contrato.md), [publicar iOS](sdk/publicar-ios.md), [investigación](sdk/investigacion-revenuecat.md)
-
-### Para empezar
-- [Arquitectura](arquitectura.md): visión general, principios y ciclo de vida de un cambio.
-- [Desarrollo](desarrollo.md): requisitos, arrancar, demo y alta de datos.
-- [Pruebas](pruebas.md): cómo están hechas y qué cubren.
-
-### Servidor
-- [Modelo de datos](servidor/modelo-de-datos.md): tablas, columnas, migraciones e invariantes.
-- [Estado y acceso](servidor/estado-y-acceso.md): cómo se guarda cada dato y cómo se decide el acceso; periodo, fase y MRR.
-- [App Store](servidor/apple.md): verificación, avisos, API de Apple, importación y revisión periódica.
-- [Google Play](servidor/google.md): avisos por Pub/Sub, suscripciones, pagos únicos, cambios de plan y revisión.
-- [Eventos y métricas](servidor/eventos-y-metricas.md): transiciones, historial, cobros fallidos, cron y rutas de métricas.
-- [Seguridad](servidor/seguridad.md): claves, cifrado, avisos entrantes, webhooks y panel.
-- [Ejecución](servidor/ejecucion.md): Node, Docker y Cloudflare Workers; variables de entorno.
-- [API](api.md): referencia de los endpoints.
-- [Webhooks y recuperación de cobros](webhooks.md): contrato de los webhooks para quien los recibe.
-
-### Panel
-- [Arquitectura del panel](panel/arquitectura.md): pila, enrutado, datos, varias apps, gráficas.
-- [Pantallas](panel/pantallas.md): qué muestra cada pantalla y de dónde salen los datos.
-- [Marca y diseño](marca-y-diseno.md): mascota, colores, tipografía y activos generados.
-
-### Producto y decisiones
-- [Decisiones](decisiones.md): qué se ha decidido, cuándo y por qué.
-- [Hoja de ruta](hoja-de-ruta.md): qué está hecho y qué viene.
-- [Limitaciones conocidas](limitaciones.md): simplificaciones deliberadas y cómo mejorarlas.
-- [Migrar desde RevenueCat](migrar-desde-revenuecat.md): equivalencias y pasos.
-- [Fase 0: pruebas técnicas](fase-0-spikes.md): resultados medidos.
-- [Propuesta de panel visual](propuesta-panel-visual.md): investigación previa al rediseño (histórico).
-
-## Estructura del repositorio
-
+## Repository layout
 ```
-docs/            esta documentación (docs/codex/: maquetas y notas de diseño, fuera del repositorio)
-src/             servidor (Hono + TypeScript, sin compilar)
-migrations/      esquema SQL, el mismo para D1 y SQLite
-test/            pruebas (node --test) y generador de certificados falsos
-dashboard/       panel (React + Vite + Tailwind + ECharts)
-scripts/         demo.ts: base de datos de demostración
-certs/           Apple Root CA G3 (raíz de confianza real)
-brand/           mascota, recortes y scripts de MuAPI (generado/: prompts y costes)
-spikes/          pruebas técnicas de la fase 0 (referencia, no producción)
-reports/         informes de investigación
-research_notes/  notas en bruto de la investigación
-data/            (fuera del repositorio) bases de datos y claves locales: demo y entorno de pruebas
+src/             server (Hono + TypeScript, no build step)
+migrations/      SQL schema, the same for D1 and SQLite
+test/            tests (node --test) and a fake-certificate generator
+dashboard/       dashboard (React + Vite + Tailwind + ECharts)
+sdk/             Kotlin Multiplatform core, Swift bridge, sample apps
+scripts/         init, new-app, demo, build-xcframework, release-ios
+certs/           Apple Root CA G3 (the real trust root)
+brand/           mascot, cut-outs and image-generation scripts
+spikes/          phase-0 technical experiments (reference, not production)
+docs/            this documentation (English in docs/en/)
 ```
 
-## Glosario
-
-| Término | Significado |
+## Glossary
+| Term | Meaning |
 |---|---|
-| App | Una app de un cliente, con su parte de iOS y de Android. Equivale a un *proyecto* de RevenueCat |
-| Acceso (entitlement) | Lo que desbloquea una compra, por ejemplo `pro` |
-| Compra | Una suscripción o un pago único. Se identifica por `original_tx_id` (Apple: `originalTransactionId`; Google: purchase token) |
-| Aviso | Notificación que manda la tienda (Apple: App Store Server Notifications V2; Google: RTDN por Pub/Sub) |
-| Revisión periódica | Tarea horaria que recupera lo que las tiendas no avisaron (en el código, *reconcile*) |
-| Barrido | Tarea que anuncia las caducidades que ocurrieron sin aviso (*sweep*) |
-| Margen de renovación | Horas opcionales de acceso extra mientras llega una renovación con retraso |
-| `pk_` / `sk_` | Clave pública (para la app) / clave secreta (para servidores y el panel) |
+| App | A customer's app, with its iOS and Android parts. Equivalent to a RevenueCat *project* |
+| Entitlement | What a purchase unlocks, for example `pro`. The name is up to you |
+| Purchase | A subscription or a one-time payment, identified by `original_tx_id` (Apple: `originalTransactionId`; Google: purchase token) |
+| Notification | Message sent by the store (Apple: App Store Server Notifications V2; Google: RTDN over Pub/Sub) |
+| Reconciliation | Hourly task that recovers what the stores did not notify (`reconcile` in the code) |
+| Sweep | Task that announces expirations that happened without a notification (`sweep`) |
+| Renewal margin | Optional extra hours of access while a late renewal arrives |
+| `pk_` / `sk_` | Public key (for the app) / secret key (for servers and the dashboard) |

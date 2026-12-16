@@ -77,4 +77,4 @@ Overview. The detail of each part is in the `servidor/` and `panel/` documents l
 - **Phase 1 (server):** Apple and Google Play (subscriptions and one-time payments), periodic reconciliation of both stores (Apple also per-subscription status), import, encrypted credentials, Node and Docker.
 - **Phase 2:** signed webhooks, failed-payment recovery with amounts, renewal margin.
 - **Dashboard:** screens with interactive charts, several apps and an "All apps" view, in English and Spanish.
-- **Not done:** Stripe and user accounts. See the [roadmap](../hoja-de-ruta.md) and [limitations](limitations.md).
+- **Not done:** Stripe and user accounts. See the [roadmap](roadmap.md) and [limitations](limitations.md).

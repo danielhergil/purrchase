@@ -14,4 +14,9 @@ The server (`src/`), the dashboard (`dashboard/`) and the SDK (`sdk/`). Reports 
 Pre-release: only the latest `main` is supported.
 
 ## If you self-host
-Keep `ADMIN_TOKEN` and `CREDENTIALS_KEY` secret and backed up, serve over HTTPS, and never ship an `sk_` key inside an app (apps use the public `pk_` key). Details: [docs/servidor/seguridad.md](docs/servidor/seguridad.md) (Spanish).
+Keep `ADMIN_TOKEN` and `CREDENTIALS_KEY` secret and backed up, serve over HTTPS, and never ship an `sk_` key inside an app (apps use the public `pk_` key). Details: [docs/en/security.md](docs/en/security.md) ([español](docs/servidor/seguridad.md)).
+
+---
+
+## Español
+**No abras una incidencia pública.** Usa el informe privado de GitHub: pestaña **Security** del repositorio → **Report a vulnerability**. Incluye qué has encontrado, cómo reproducirlo y la versión o el commit. Respondemos en unos 5 días y damos un plan en unos 14. Alcance: servidor, panel y SDK (los fallos de Apple, Google o Cloudflare son de cada proveedor). Solo se mantiene la última `main` (pre-lanzamiento). Si autoalojas: guarda `ADMIN_TOKEN` y `CREDENTIALS_KEY` en secreto y con copia, usa HTTPS y nunca metas una clave `sk_` en una app (las apps usan la `pk_`).

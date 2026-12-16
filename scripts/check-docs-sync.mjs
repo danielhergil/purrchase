@@ -3,6 +3,8 @@ import { execFileSync } from "node:child_process";
 
 const PAIRS = [
   ["README.md", "README.es.md"],
+  ["docs/README.md", "docs/README.es.md"],
+  ["docs/roadmap.md", "docs/hoja-de-ruta.md"],
   ["docs/en/getting-started.md", "docs/empezar.md"],
   ["docs/en/connect-ios.md", "docs/recetas/conectar-ios.md"],
   ["docs/en/connect-android.md", "docs/recetas/conectar-android.md"],

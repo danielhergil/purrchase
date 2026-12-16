@@ -5,7 +5,7 @@
 # Purrchase
 
 **Suscripciones in-app sin alquilar tu negocio.**<br>
-Una alternativa open source a RevenueCat: autoalójala o úsala como servicio.
+Una alternativa open source a RevenueCat: autoalójala hoy; y una versión alojada si hay demanda.
 
 [![Servidor: AGPL-3.0](https://img.shields.io/badge/servidor-AGPL--3.0-c2410c)](LICENSE)
 [![SDK: Apache-2.0](https://img.shields.io/badge/SDK-Apache--2.0-15803d)](sdk/LICENSE)
@@ -41,7 +41,7 @@ val pro = Purrchase.shared.customerInfo().isActive("pro")
 
 - **Tus datos son tuyos.** Autoalójalo y los clientes, ingresos y credenciales de las tiendas viven en tu infraestructura. Exportación completa en cualquier momento.
 - **Sin ataduras.** Servidor AGPL, SDK Apache-2.0, API documentada con OpenAPI. Si un día te vas, te llevas todo; si vienes de RevenueCat, hay [guía de migración](docs/migrar-desde-revenuecat.md) e [importador](docs/api.md).
-- **Precio previsible.** El servicio gestionado será de tarifa plana, no un porcentaje de lo que factures. Autoalojado es gratis.
+- **Precio previsible.** Autoalojado es gratis. Si además ofrecemos un servicio gestionado ([vota aquí](https://github.com/danielhergil/purrchase/issues/6)), será de tarifa plana, no un porcentaje de lo que factures.
 - **Pensado para agentes de código.** Todo se maneja por API y hay una guía para que Claude Code, Codex o Cursor integren y comprueben por ti ([`docs/AGENTS.md`](docs/AGENTS.md)).
 
 ## Cómo funciona
@@ -146,13 +146,13 @@ Honestidad por delante: RevenueCat lleva años de ventaja. Esto es lo que hay ho
 | Ofertas y paywalls remotos | ⏳ | ✅ |
 | Compras web (Stripe) | ⏳ | ✅ |
 | Experimentos A/B | ❌ | ✅ |
-| Servicio gestionado con registro | ⏳ | ✅ |
+| Servicio gestionado con registro ([¿te interesa?](https://github.com/danielhergil/purrchase/issues/6)) | ⏳ | ✅ |
 
 ✅ hecho · ⏳ previsto, ver [hoja de ruta](docs/hoja-de-ruta.md) · ❌ sin planes por ahora
 
 ## Estado
 
-**Pre-lanzamiento.** El servidor, el panel y los dos SDK funcionan de punta a punta con compras reales de sandbox en iPhone y de Google Play en Android. Todavía no hay paquetes publicados en un registro, ni servicio gestionado con registro, y los avisos en tiempo real de Google (Pub/Sub) están aparcados (hasta una hora de retraso). La lista completa, con fechas, está en [`docs/hoja-de-ruta.md`](docs/hoja-de-ruta.md) y las simplificaciones deliberadas en [`docs/limitaciones.md`](docs/limitaciones.md).
+**Pre-lanzamiento.** El servidor, el panel y los dos SDK funcionan de punta a punta con compras reales de sandbox en iPhone y de Google Play en Android. Los SDK están publicados: Android/JVM/KMP como `io.github.danielhergil:purrchase-core:0.1.0` en Maven Central, e iOS con Swift Package Manager desde [`purrchase-ios`](https://github.com/danielhergil/purrchase-ios). Todavía no hay servicio gestionado con registro ([dinos si lo quieres](https://github.com/danielhergil/purrchase/issues/6)), y los avisos en tiempo real de Google (Pub/Sub) están aparcados (hasta una hora de retraso). La lista completa, con fechas, está en [`docs/hoja-de-ruta.md`](docs/hoja-de-ruta.md) y las simplificaciones deliberadas en [`docs/limitaciones.md`](docs/limitaciones.md).
 
 ## Estructura del repositorio
 
@@ -161,14 +161,14 @@ src/          servidor (Hono + TypeScript): API, verificación, reconciliación,
 dashboard/    panel web (React, Tailwind, ECharts)
 sdk/          SDK: núcleo Kotlin Multiplatform, puente Swift, apps de ejemplo
 migrations/   esquema SQL (D1 / SQLite), se aplica solo al arrancar
-docs/         documentación (índice en docs/README.md)
+docs/         documentación (índice en docs/README.es.md; en inglés, docs/README.md)
 scripts/      init, new-app, demo, build-xcframework
 test/         115 pruebas del servidor
 ```
 
 ## Documentación
 
-[Índice completo](docs/README.md) · [Arquitectura](docs/arquitectura.md) · [API](docs/api.md) · [Modelo de datos](docs/servidor/modelo-de-datos.md) · [Apple](docs/servidor/apple.md) · [Google](docs/servidor/google.md) · [Webhooks](docs/webhooks.md) · [Seguridad](docs/servidor/seguridad.md) · [Migrar desde RevenueCat](docs/migrar-desde-revenuecat.md)
+[Índice completo](docs/README.es.md) · [Arquitectura](docs/arquitectura.md) · [API](docs/api.md) · [Modelo de datos](docs/servidor/modelo-de-datos.md) · [Apple](docs/servidor/apple.md) · [Google](docs/servidor/google.md) · [Webhooks](docs/webhooks.md) · [Seguridad](docs/servidor/seguridad.md) · [Migrar desde RevenueCat](docs/migrar-desde-revenuecat.md)
 
 ## Contribuir
 

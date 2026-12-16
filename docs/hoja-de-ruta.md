@@ -1,5 +1,7 @@
 # Hoja de ruta
 
+*[English (resumen)](roadmap.md) · Español, con más detalle*
+
 Es la del informe `reports/Alternativa RevenueCat infraestructura y roadmap.md`, con un cambio: se usa D1/SQLite en lugar de Postgres (ver [decisiones](decisiones.md)). Por eso en las fases 1-3 desaparecen Hyperdrive y Neon.
 
 ## Fase 0: validación y pruebas técnicas
@@ -46,6 +48,8 @@ Hoy el producto funciona de punta a punta con compras reales de sandbox, pero un
 - **Terminado cuando:** un proyecto vacío de iOS y otro de Android añaden el SDK solo con la dependencia y compilan.
 
 ### Hito D: la nube con registro (la parte que cuesta dinero)
+**En espera (16/12/2026):** el proyecto sigue como autoalojado. Solo se construye esto si hay demanda: la incidencia fijada [#6](https://github.com/danielhergil/purrchase/issues/6) recoge votos y comentarios.
+
 - [ ] Cuentas de usuario (correo con enlace mágico, o GitHub) y varias apps por cuenta; las claves se crean desde el panel, sin el `ADMIN_TOKEN`.
 - [ ] Planes y límites por plan (precio fijo, ver [decisiones](decisiones.md)) y cobro con Stripe (solo comisión por transacción).
 - [ ] Workers Paid (unos 5 USD al mes) cuando haya el primer cliente; Queues para repartir las reconciliaciones. **Preguntar antes de activarlo.**

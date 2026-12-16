@@ -5,11 +5,11 @@
 # Purrchase
 
 **In-app subscriptions without renting out your business.**<br>
-An open source alternative to RevenueCat: self-host it or use it as a service.
+An open source alternative to RevenueCat: self-host it today; a hosted version if there is demand.
 
 [![Server: AGPL-3.0](https://img.shields.io/badge/server-AGPL--3.0-c2410c)](LICENSE)
 [![SDK: Apache-2.0](https://img.shields.io/badge/SDK-Apache--2.0-15803d)](sdk/LICENSE)
-[![Status: pre-release](https://img.shields.io/badge/status-pre--release-b45309)](docs/hoja-de-ruta.md)
+[![Status: pre-release](https://img.shields.io/badge/status-pre--release-b45309)](docs/roadmap.md)
 [![Node 22](https://img.shields.io/badge/node-22%2B-339933)](docs/en/getting-started.md)
 [![Kotlin Multiplatform](https://img.shields.io/badge/SDK-Kotlin%20Multiplatform%20%2B%20Swift-7f52ff)](docs/sdk/arquitectura.md)
 [![Swift versions](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fdanielhergil%2Fpurrchase-ios%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/danielhergil/purrchase-ios)
@@ -17,7 +17,7 @@ An open source alternative to RevenueCat: self-host it or use it as a service.
 
 **English** · [Español](README.es.md)
 
-[Get started](docs/en/getting-started.md) · [iOS](docs/en/connect-ios.md) · [Android](docs/en/connect-android.md) · [For coding agents](docs/en/AGENTS.md) · [Docs](docs/README.md) · [Roadmap](docs/hoja-de-ruta.md)
+[Get started](docs/en/getting-started.md) · [iOS](docs/en/connect-ios.md) · [Android](docs/en/connect-android.md) · [For coding agents](docs/en/AGENTS.md) · [Docs](docs/README.md) · [Roadmap](docs/roadmap.md)
 
 </div>
 
@@ -40,8 +40,8 @@ val pro = Purrchase.shared.customerInfo().isActive("pro")
 ## Why it exists
 
 - **Your data is yours.** Self-host it and your customers, revenue and store credentials live on your infrastructure. Full export at any time.
-- **No lock-in.** AGPL server, Apache-2.0 SDK, an OpenAPI-documented API. If you leave, you take everything with you; if you are coming from RevenueCat, there is a [migration guide](docs/migrar-desde-revenuecat.md) (ES) and an [importer](docs/api.md) (ES).
-- **Predictable pricing.** The managed service will be flat-fee, not a percentage of your revenue. Self-hosted is free.
+- **No lock-in.** AGPL server, Apache-2.0 SDK, an OpenAPI-documented API. If you leave, you take everything with you; if you are coming from RevenueCat, there is a [migration guide](docs/en/migrating-from-revenuecat.md) and an [importer](docs/en/api.md).
+- **Predictable pricing.** Self-hosted is free. If we also offer a managed service ([vote here](https://github.com/danielhergil/purrchase/issues/6)), it will be flat-fee, not a percentage of your revenue.
 - **Built for coding agents.** Everything is driven by API, and a guide lets Claude Code, Codex or Cursor integrate and verify it for you ([`docs/en/AGENTS.md`](docs/en/AGENTS.md)).
 
 ## How it works
@@ -146,13 +146,13 @@ Honesty first: RevenueCat has years of head start. This is where things stand to
 | Remote offerings and paywalls | ⏳ | ✅ |
 | Web purchases (Stripe) | ⏳ | ✅ |
 | A/B experiments | ❌ | ✅ |
-| Managed service with sign-up | ⏳ | ✅ |
+| Managed service with sign-up ([interested?](https://github.com/danielhergil/purrchase/issues/6)) | ⏳ | ✅ |
 
-✅ done · ⏳ planned, see the [roadmap](docs/hoja-de-ruta.md) (ES) · ❌ not planned for now
+✅ done · ⏳ planned, see the [roadmap](docs/roadmap.md) · ❌ not planned for now
 
 ## Status
 
-**Pre-release.** The server, the dashboard and both SDKs work end to end with real sandbox purchases on an iPhone and real Google Play purchases on Android. There are no packages published to a registry yet, no managed service with sign-up, and Google's real-time notifications (Pub/Sub) are parked (up to one hour of delay). The full list, with dates, is in [`docs/hoja-de-ruta.md`](docs/hoja-de-ruta.md) and the deliberate simplifications in [`docs/en/limitations.md`](docs/en/limitations.md) (the roadmap is in Spanish for now).
+**Pre-release.** The server, the dashboard and both SDKs work end to end with real sandbox purchases on an iPhone and real Google Play purchases on Android. The SDKs are published: Android/JVM/KMP as `io.github.danielhergil:purrchase-core:0.1.0` on Maven Central, and iOS through Swift Package Manager from [`purrchase-ios`](https://github.com/danielhergil/purrchase-ios). There is no managed service with sign-up yet ([tell us if you want one](https://github.com/danielhergil/purrchase/issues/6)), and Google's real-time notifications (Pub/Sub) are parked (up to one hour of delay). The plan is in the [roadmap](docs/roadmap.md) and the deliberate simplifications in [`docs/en/limitations.md`](docs/en/limitations.md).
 
 ## Repository layout
 
@@ -161,7 +161,7 @@ src/          server (Hono + TypeScript): API, verification, reconciliation, web
 dashboard/    web dashboard (React, Tailwind, ECharts)
 sdk/          SDK: Kotlin Multiplatform core, Swift bridge, sample apps
 migrations/   SQL schema (D1 / SQLite), applied automatically on start
-docs/         documentation (index in docs/README.md; English in docs/en/)
+docs/         documentation (English: docs/README.md and docs/en/; Spanish: docs/README.es.md)
 scripts/      init, new-app, demo, build-xcframework
 test/         115 server tests
 ```
@@ -169,7 +169,7 @@ test/         115 server tests
 ## Documentation
 
 English: [Getting started](docs/en/getting-started.md) · [iOS](docs/en/connect-ios.md) · [Android](docs/en/connect-android.md) · [Agent guide](docs/en/AGENTS.md).
-More in English: [architecture](docs/en/architecture.md) · [API](docs/en/api.md) · [data model](docs/en/data-model.md) · [Apple](docs/en/apple.md) · [Google Play](docs/en/google.md) · [webhooks](docs/en/webhooks.md) · [security](docs/en/security.md) · [migrating from RevenueCat](docs/en/migrating-from-revenuecat.md) · [known limitations](docs/en/limitations.md). The [roadmap](docs/hoja-de-ruta.md), the [docs index](docs/README.md) and the internal design notes are still in Spanish. The API reference ([`openapi.yaml`](docs/openapi.yaml)) and every server error message are in English.
+More in English: [architecture](docs/en/architecture.md) · [API](docs/en/api.md) · [data model](docs/en/data-model.md) · [Apple](docs/en/apple.md) · [Google Play](docs/en/google.md) · [webhooks](docs/en/webhooks.md) · [security](docs/en/security.md) · [migrating from RevenueCat](docs/en/migrating-from-revenuecat.md) · [known limitations](docs/en/limitations.md). The [roadmap](docs/roadmap.md) and the [docs index](docs/README.md) are in English; the internal design notes are still in Spanish. The API reference ([`openapi.yaml`](docs/openapi.yaml)) and every server error message are in English.
 
 ## Contributing
 

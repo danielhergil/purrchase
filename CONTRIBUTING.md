@@ -27,3 +27,8 @@ We use the [Developer Certificate of Origin](https://developercertificate.org/):
 
 ## Conduct
 Be kind. See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+---
+
+## Español
+Gracias por ayudar. Abre antes una incidencia para cambios grandes (no para erratas); `npm install && npm run check` debe pasar (Node 22+); SDK: `cd sdk && ./gradlew :purrchase-core:jvmTest`. Pull requests pequeños y con prueba si cambia el comportamiento. El texto del panel va por `t("…")` (cadena en español) con su entrada en inglés en `dashboard/src/en.ts`. La documentación se mantiene en inglés y español: si cambias una guía, cambia las dos o indica cuál queda pendiente. Nunca subas secretos (`sk_`, `.p8`, `.env`, `ADMIN_TOKEN`, keystores). Las contribuciones tienen la licencia de la parte que tocan (AGPL-3.0 servidor y panel, Apache-2.0 SDK) y se firman con `git commit -s` (DCO). Vulnerabilidades: [SECURITY.md](SECURITY.md), nunca en una incidencia pública.

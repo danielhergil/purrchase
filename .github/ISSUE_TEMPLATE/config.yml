@@ -1,1 +1,5 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Would you use a hosted Purrchase? / ¿Usarías Purrchase alojado?
+    url: https://github.com/danielhergil/purrchase/issues/6
+    about: Vote with a 👍 and tell us what you need / Vota con 👍 y cuéntanos qué necesitas

@@ -70,4 +70,4 @@ Summary of how data and credentials are protected, and which known limits remain
 - **Encryption key:** there is only one, the operator's. Per-customer keys and a KMS, in phase 2.5.
 - **DNS rebinding:** a public name that resolves to a private IP passes webhook validation.
 - **Apple certificates:** no OCSP check.
-- **No user accounts:** the dashboard is used with `sk_` keys (see the [roadmap](../hoja-de-ruta.md)).
+- **No user accounts:** the dashboard is used with `sk_` keys (see the [roadmap](roadmap.md)).
